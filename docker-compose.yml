@@ -1,0 +1,27 @@
+services:
+  api:
+    build: .
+    environment:
+      - APP_NAME=customer_support
+      - APP_ENV=development
+      - APP_DEBUG=true
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GROQ_MODEL=${GROQ_MODEL:-llama-3.1-8b-instant}
+    env_file:
+      - .env
+    volumes:
+      - .:/app:cached
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: 
+      context: ./frontend
+    environment:
+      - API_URL=http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    volumes:
+      - ./frontend:/app:cached
